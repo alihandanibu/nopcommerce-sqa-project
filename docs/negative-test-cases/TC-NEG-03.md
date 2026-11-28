@@ -22,4 +22,4 @@ Login with the correct password succeeded. Login with an incorrect password was 
 **Status:** PASSED
 **Execution Date:** 2026-11-03
 **Evidence:** Browser output provided during manual execution; screenshot not saved.
-**Bug ID:** N/A (pending execution)
+**Bug ID:** N/A (no confirmed defect in this execution)

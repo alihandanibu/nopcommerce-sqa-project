@@ -23,4 +23,4 @@ Registration was rejected. The application displayed: The password and confirmat
 **Status:** PASSED
 **Execution Date:** 2026-11-03
 **Evidence:** Browser output provided during manual testing; screenshot not saved.
-**Bug ID:** N/A (pending execution)
+**Bug ID:** N/A (no confirmed defect in this execution)

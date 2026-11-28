@@ -26,7 +26,7 @@ The project combines the following testing levels and techniques:
 - UI regression testing: five automated scenarios selected from the manual regression collection.
 - Cross-browser testing: automated UI scenarios executed in Chromium and Firefox.
 - API testing: GitHub REST API testing is used as the assignment-permitted alternative because the selected nopCommerce deployment does not expose a usable API endpoint.
-- Unit testing: a separate previously developed web programming project will be used for unit-level verification.
+- Unit testing: a separate previously developed web programming project was used for unit-level verification.
 
 Manual cases document preconditions, actions, expected outcomes, actual outcomes, and execution status. Automated tests use Playwright assertions to verify observable application behavior.
 
@@ -71,4 +71,10 @@ Parallel execution previously produced intermittent UI failures; serial executio
 
 A successful automated run demonstrates that the selected assertions passed under the tested conditions. It does not guarantee complete coverage or the absence of defects.
 
-The project will document confirmed defects and distinguish them from environment or test automation issues.
+The project will document confirmed defects and distinguish them from environment or test automation issues. The recorded 2026-11-03 and 2026-11-05 exploratory runs have **zero confirmed reproducible nopCommerce defects**; the updated investigation plan is in `bugs/targeted-exploration-plan.md`. A failed exploratory assertion is a lead for manual reproduction, not automatically a bug.
+
+## 7. Test Data, Current Results and Evidence
+
+The seeded `Apple MacBook Pro` (product ID 4, $1,800/unit, minimum quantity 2) is used for reproducible positive and boundary tests. Manual registration uses a newly generated test account; credentials are never stored in test reports. For each test, preconditions (especially cart state and user login) must be established independently.
+
+On **2026-11-10**, the tester recorded 15/15 new manual PASS outcomes in `docs/manual-retest/execution-log.csv`, with 15 saved screenshot files. A screenshot demonstrates an observed state, not every preceding user action. The TC-MAN-07 screenshot supports the alert but does not verify remaining on the homepage; that step is flagged for recheck. The 10 UI tests were reported as 20 browser-specific passes after the quantity assertion change; GitHub API 10/10 and separate PHP unit 25/25 were also reported as passing on the user's machine. These are recorded run outcomes, **not runs independently executed by this offline document revision**.

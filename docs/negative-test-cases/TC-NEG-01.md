@@ -22,4 +22,4 @@ Registration was rejected. The application displayed 'Please enter a valid email
 **Status:** PASSED
 **Execution Date:** 2026-11-03
 **Evidence:** Browser output supplied during manual execution; no screenshot saved.
-**Bug ID:** N/A (pending execution)
+**Bug ID:** N/A (no confirmed defect in this execution)

@@ -33,43 +33,6 @@ The suite prioritizes product discovery, shopping cart operations, input validat
 | TC-MAN-14 | Register a new customer account | Positive | High | No |
 | TC-MAN-15 | Login with valid customer credentials | Positive | High | No |
 
-## 3. Automation Traceability
-
-| Automated Test | Manual Test | Verification |
-|---|---|---|
-| TC-AUTO-04 | TC-MAN-05 | Minimum quantity validation |
-| TC-AUTO-06 | TC-MAN-06 | No results for nonexistent product |
-| TC-AUTO-08 | TC-MAN-11 | Quantity update from 3 to 4 and total recalculation |
-| TC-AUTO-09 | TC-MAN-04 | Product removal from cart |
-| TC-AUTO-10 | TC-MAN-07 | Empty search input validation |
-
-Five additional automated smoke scenarios verify basic storefront availability and core customer actions.
-
-## 4. Execution and Evidence
-
-All 15 manual test cases have recorded PASS statuses. Their execution dates have not yet been recorded and require verification.
-
-The latest complete Playwright UI run passed 20 of 20 browser-specific executions (10 scenarios in Chromium and Firefox), using one worker.
-
-Automated results are available through Playwright HTML reports. Manual execution details are stored in `docs/manual-test-cases/`.
-
-## 5. Selection Rationale
-
-High-priority scenarios focus on cart operations and quantity validation because they can affect order accuracy and customer experience.
-
-Negative scenarios verify that invalid input is rejected appropriately.
-
-The selected automated regression tests provide coverage of important validation and cart operations without duplicating all manual cases.
-
-## 6. Limitations
-
-The suite covers selected storefront functions rather than the entire nopCommerce platform.
-
-The current UI automation uses serial execution because intermittent failures were observed during parallel execution.
-
-Passing results apply to the tested application version, data, and local environment.
-
-
 ## 2a. Individual Selection Rationale
 
 | Test case | Why selected |
@@ -89,3 +52,40 @@ Passing results apply to the tested application version, data, and local environ
 | TC-MAN-13 | Price sorting affects product comparison and choice. |
 | TC-MAN-14 | Registration is a critical persistent account-state transition. |
 | TC-MAN-15 | Login enables returning users to access their accounts. |
+
+
+## 3. Automation Traceability
+
+| Automated Test | Manual Test | Verification |
+|---|---|---|
+| TC-AUTO-04 | TC-MAN-05 | Minimum quantity validation |
+| TC-AUTO-06 | TC-MAN-06 | No results for nonexistent product |
+| TC-AUTO-08 | TC-MAN-11 | Quantity update from 3 to 4 and total recalculation |
+| TC-AUTO-09 | TC-MAN-04 | Product removal from cart |
+| TC-AUTO-10 | TC-MAN-07 | Empty search input validation |
+
+Five additional automated smoke scenarios verify basic storefront availability and core customer actions.
+
+## 4. Execution and Evidence
+
+All 15 cases have **new, separately recorded manual executions on 2026-11-10**, with PASS statuses, exact times and matching screenshot paths in [`docs/manual-retest/execution-log.csv`](manual-retest/execution-log.csv). The fifteen original historical execution dates are still unknown. [Screenshots and run table](manual-retest/README.md). TC-MAN-07 requires an extra check of the homepage-state step because the captured screenshot demonstrates the warning while a Search page is visible behind it.
+
+The latest complete Playwright UI run passed 20 of 20 browser-specific executions (10 scenarios in Chromium and Firefox), using one worker.
+
+Automated results are available through Playwright HTML reports (regenerate by running tests). Detailed manual cases are in `docs/manual-test-cases/`; dated human observations are separately captured in the manual re-execution CSV and PNG files.
+
+## 5. Selection Rationale
+
+High-priority scenarios focus on cart operations and quantity validation because they can affect order accuracy and customer experience.
+
+Negative scenarios verify that invalid input is rejected appropriately.
+
+The selected automated regression tests provide coverage of important validation and cart operations without duplicating all manual cases.
+
+## 6. Limitations
+
+The suite covers selected storefront functions rather than the entire nopCommerce platform.
+
+The current UI automation uses serial execution because intermittent failures were observed during parallel execution.
+
+Passing results apply to the tested application version, data, and local environment.

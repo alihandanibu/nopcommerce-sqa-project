@@ -1,4 +1,7 @@
 # TC-MAN-14
+
+**Latest separately dated manual execution:** 2026-11-10 — **PASS (tester-recorded)** — [Screenshot](../manual-retest/evidence/TC-MAN-14_20261110.png); [full re-execution log](../manual-retest/execution-log.csv). Historical execution date appears below and remains unknown.
+
 **Title:** Register a new customer account
 **Type:** Positive / Regression
 **Priority:** High
@@ -23,7 +26,7 @@ Registration is completed successfully.
 A registration confirmation message is displayed.
 No validation errors are displayed.
 
-**Actual Result:** 
+**Actual Result:**
 A new customer account was successfully registered using valid test data.
 Registration confirmation was displayed without validation errors.
 
@@ -46,3 +49,18 @@ Registration confirmation was displayed without validation errors.
 | 8 | Registration success is displayed without errors |
 
 Note: these expected outcomes are documented acceptance criteria, not newly claimed execution evidence. Existing execution dates remain unverified.
+
+## Separate manual re-execution (2026-11-10)
+
+This is a **new, separately recorded manual run**; the historical execution date above remains unknown. The status below is the tester's recorded observation, not an automated verification.
+
+| Field | Recorded value |
+|---|---|
+| Run date | 2026-11-10 |
+| Run time | 02:41:48 Central European Standard Time |
+| Environment | Windows 11; Chrome 156; local nopCommerce 4.90.8 |
+| Tester-recorded status | **PASS** |
+| Actual observed behavior | New user registration was completed successfully. The application displayed "Your registration completed". |
+| Linked defect | N/A |
+| Screenshot | [View evidence](../manual-retest/evidence/TC-MAN-14_20261110.png) |
+| Full log | [Execution CSV](../manual-retest/execution-log.csv) |

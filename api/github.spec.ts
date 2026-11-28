@@ -1,7 +1,9 @@
 import { test, expect } from '@playwright/test';
 
-const owner = 'alihandanibu';
-const repo = 'sqa-api-testing';
+// Override these defaults when a reviewer runs the suite in their own private test repo.
+// The repo must allow Issues and the token must have the relevant permissions.
+const owner = process.env.GITHUB_OWNER || 'alihandanibu';
+const repo = process.env.GITHUB_REPO || 'sqa-api-testing';
 
 test('API-01: GET repository', async ({ request }) => {
   const token = process.env.GITHUB_TOKEN;
@@ -179,6 +181,7 @@ test('API-06: PATCH update GitHub issue', async ({ request }) => {
 });
 
 test('API-07: DELETE GitHub issue comment', async ({ request }) => {
+  test.setTimeout(90_000);
   const token = process.env.GITHUB_TOKEN;
   expect(token, 'GITHUB_TOKEN must be configured').toBeTruthy();
 
@@ -206,6 +209,7 @@ test('API-07: DELETE GitHub issue comment', async ({ request }) => {
 
     expect(commentResponse.status()).toBe(201);
     const comment = await commentResponse.json();
+
 
     const deleted = await request.delete(
       `/repos/${owner}/${repo}/issues/comments/${comment.id}`,

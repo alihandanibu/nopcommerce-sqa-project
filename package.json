@@ -1,16 +1,29 @@
 {
   "name": "nopcommerce-sqa-project",
   "version": "1.0.0",
-  "description": "",
+  "description": "IT 3006 SQA testing of nopCommerce 4.90.8 using Playwright, API testing and documented evidence",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "playwright test --config=playwright.config.ts --workers=1",
+    "test:ui": "playwright test --config=playwright.config.ts --workers=1",
+    "test:smoke": "playwright test --config=playwright.config.ts --grep @smoke --workers=1",
+    "test:regression": "playwright test --config=playwright.config.ts --grep @regression --workers=1",
+    "test:api": "playwright test --config=playwright.github-api.config.ts --workers=1",
+    "test:explore:phase1": "playwright test --config=playwright.exploration.config.ts --grep @explore --workers=1",
+    "test:explore:phase2": "playwright test --config=playwright.exploration2.config.ts --workers=1",
+    "audit:evidence": "node scripts/audit-evidence.cjs",
+    "audit:strict": "node scripts/audit-evidence.cjs --strict",
+    "test:bughunt": "playwright test --config=playwright.bughunt.config.ts --workers=1",
+    "audit:final": "node scripts/audit-final-readiness.cjs",
+    "audit:submission": "node scripts/audit-submission.cjs"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
-    "@playwright/test": "^1.64.1"
+    "@playwright/test": "^1.64.1",
+    "@types/node": "^24.19.2",
+    "typescript": "^7.0.2"
   }
 }

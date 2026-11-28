@@ -1,366 +1,119 @@
-# IT 3006 — Software Quality Assurance Final Assignment
+# IT 3006 — Software Quality Assurance Assignment
 
+**Student:** Ali Handan
+**University:** International Burch University
+**SUT:** nopCommerce 4.90.8 (local Docker + PostgreSQL 16, seeded sample catalog)
+**Local URL:** `http://localhost:8081/`
+**Scope:** Functional testing only.
 
+## What is tested
 
-**Student:** Ali Handan  
+The project tests a nopCommerce storefront through 15 manual regression cases, 10 Playwright UI tests (5 smoke and 5 regression, each in Chromium and Firefox), exploratory testing, 10 GitHub REST API tests (assignment-permitted substitute for an unavailable SUT API), and PHP unit tests in a previous project.
 
-**University:** International Burch University  
-
-**Course:** IT 3006 — Software Quality Assurance  
-
-**System Under Test:** nopCommerce 4.90.8
-
-
-
-## Project Overview
-
-
-
-This project demonstrates software quality assurance techniques through test planning, manual testing, UI automation, API testing, and unit testing.
-
-
-
-The main application under test is nopCommerce, running locally using Docker and PostgreSQL.
-
-
-
-**Application URL:** http://localhost:8081/
-
-
-
-## 1. Test Strategy and Regression Suite
-
-
-
-The test strategy focuses on important e-commerce functionality, including product search, shopping cart operations, quantity validation, navigation, registration, and login.
-
-
-
-**Documentation:**
-
-- `docs/test-strategy.md`
-
-- `docs/regression-suite.md`
-
-
-
-The regression suite contains 15 manual test cases.
-
-
-
-## 2. Manual Testing
-
-
-
-**Test documentation:**
-
-- `docs/manual-test-cases/` — 15 regression test cases
-
-- `docs/negative-test-cases/` — 4 additional negative test cases
-
-- `bugs/` — exploration log, confirmed bug reports and template
-
-
-
-All 15 regression test cases are recorded as PASSED. Their original execution dates were not recorded.
-
-
-
-Four additional negative tests were executed on November 3, 2026:
-
-
-
-| Test ID | Scenario | Result |
-
+| Assignment | Deliverable | Evidence/current status |
 |---|---|---|
+| Part 1 — strategy and regression | [Test strategy](docs/test-strategy.md), [15-case regression suite](docs/regression-suite.md) | All 15 cases individually justified |
+| Part 2 — manual | [15 Markdown cases](docs/manual-test-cases/), [dated execution log](docs/manual-retest/execution-log.csv), [15 screenshots](docs/manual-retest/evidence/), [4 negative cases](docs/negative-test-cases/) | 15 tester-recorded PASS on 2026-11-10; see limitation below |
+| Part 3 — browser automation | [`e2e/`](e2e/), [`playwright.config.ts`](playwright.config.ts) | 5 `@smoke` + 5 `@regression`; 20/20 PASS in the tester's 2026-11-28 local execution log |
+| Part 4a — API | [`api/github.spec.ts`](api/github.spec.ts) | 10 Playwright API cases (10/10 PASS in the tester's 2026-11-28 execution log); negative tests and a CRUD comment flow |
+| Part 4b — unit | [Original web-programming unit tests](https://github.com/alihandanibu/web-programming/tree/main/sqa-unit-tests) | 25 tests, 61 assertions; 82.28% line coverage previously recorded |
+| Part 5 — defects/exploration | [Exploration summary](docs/defect-reports/defect-summary.md), [evidence](bugs/evidence/), [manual BH-06 to BH-10 log](bugs/targeted-exploration-log.csv) | 0 confirmed reproducible product defects; investigations documented instead of inventing reports |
 
-| TC-NEG-01 | Registration with invalid email | PASSED |
+**Latest tester-provided live results (28 November 2026):** 20/20 Playwright browser executions, 10/10 authenticated GitHub API tests, and 25/25 original-project PHPUnit tests passed; `git diff --check` later exited 0. These are confirmed by the tester's terminal output, **not re-executed in this ZIP review**. The PHPUnit coverage percentage below was measured earlier, not on this later run. See [validation provenance and remaining steps](docs/FINAL-SUBMISSION-REVIEW-2026-11-28.md). Passing assertions do not prove the SUT is defect-free.
 
-| TC-NEG-02 | Registration with mismatched passwords | PASSED |
+## Prerequisites and SUT setup
 
-| TC-NEG-03 | Login with incorrect password | PASSED |
+Windows 11 / PowerShell, Docker Desktop/WSL2, Node.js/npm, Git and Playwright browsers were used for the original run. PHP/Composer/Xdebug are needed for the **separate** PHP unit suite; an authorized GitHub token and a private disposable GitHub test repository are needed for the API suite.
 
-| TC-NEG-04 | Registration with missing required fields | PASSED |
-
-
-
-No confirmed defects were identified during these four additional negative test executions.
-
-
-
-Browser output was reviewed, but screenshots were not saved.
-
-
-
-## 3. UI Automation — Playwright
-
-
-
-**Technologies:** TypeScript, Playwright
-
-
-
-The automated UI suite contains 10 test scenarios:
-
-- 5 smoke tests
-
-- 5 regression tests
-
-
-
-Tests run in Chromium and Firefox.
-
-
-
-**Previous confirmed result:** 20/20 browser-specific executions passed using one worker.
-
-
-
-### Run UI Tests
-
-
-
-Install dependencies:
-
-
-
-`npm install`
-
-
-
-Run tests:
-
-
-
-`npx playwright test --workers=1`
-
-
-
-Open the HTML report:
-
-
-
-`npx playwright show-report`
-
-
-
-## 4. API Testing
-
-
-
-**Technology:** Playwright API testing
-
-
-
-The project contains GitHub REST API tests in `api/github.spec.ts`.
-
-
-
-The API suite uses a dedicated GitHub test repository and authenticated requests.
-
-
-
-**Previous confirmed result:** 10/10 tests passed.
-
-
-
-A valid `GITHUB_TOKEN` environment variable is required.
-
-
-
-### Run API Tests
-
-
-
-`npx playwright test --config=playwright.github-api.config.ts`
-
-
-
-The project also includes a separate local API testing setup in `api-tests/`.
-
-
-
-## 5. Unit Testing
-
-**Original web programming project:**
-https://github.com/alihandanibu/web-programming
-
-**Unit test directory:**
-https://github.com/alihandanibu/web-programming/tree/main/sqa-unit-tests
-
-The tests exercise the original `backend/services/UserService.php`.
-Database and authentication dependencies are replaced by test doubles.
-
-### Verified Results - November 3, 2026
-
-| Metric | Result |
-|---|---|
-| Framework | PHPUnit 9.6.38 |
-| Tests | 25 PASSED |
-| Assertions | 61 |
-| Line coverage | 82.28% (130/158) |
-| Method coverage | 42.86% (3/7) |
-| Coverage driver | Xdebug 3.5.3 |
-
-### Run Unit Tests
-
-Clone the original project and install dependencies:
-
-~~~powershell
-git clone https://github.com/alihandanibu/web-programming.git
-cd web-programming/sqa-unit-tests
-composer install
-php vendor/phpunit/phpunit/phpunit tests/UserServiceTest.php
-~~~
-
-### Code Coverage
-
-Run with a compatible Xdebug extension enabled.
-
-~~~powershell
-php -d "zend_extension=C:\xampp\php\ext\php_xdebug-3.5.3-8.0-ts-vs16-x86_64.dll" -d "xdebug.mode=coverage" vendor/phpunit/phpunit/phpunit tests/UserServiceTest.php --coverage-filter ../backend/services/UserService.php --coverage-text
-~~~
-
-Coverage shows which executable lines were reached by the tests.
-It does not prove that the entire application is correct.
-
-Full report:
-https://github.com/alihandanibu/web-programming/blob/main/sqa-unit-tests/COVERAGE.md
-
-The older `unit-tests/` folder in this SQA repository contains
-historical tests of an adapted service. The graded Part 4b tests
-are maintained in the original web-programming repository.
-
-## 6. Project Structure
-
-
-
-- `docs/` — test strategy, regression suite, manual cases, negative cases, defect summary
-
-- `e2e/` — automated Playwright UI tests
-
-- `api/` — GitHub REST API tests
-
-- `api-tests/` — local API tests
-
-- `api-server/` — local API server
-
-- `unit-tests/src/` — PHP service under test
-
-- `unit-tests/tests/` — PHPUnit tests
-
-- `playwright.config.ts` — UI automation configuration
-
-- `playwright.github-api.config.ts` — GitHub API testing configuration
-
-- `package.json` — Node.js project configuration
-
-
-
-## 7. Environment and Limitations
-
-
-
-- nopCommerce version: 4.90.8
-
-- Deployment: Local Docker environment
-
-- Database: PostgreSQL
-
-- UI automation browsers: Chromium and Firefox
-
-- UI tests were previously run serially because parallel execution caused intermittent failures.
-
-- Manual test execution evidence is limited.
-
-- GitHub REST API testing is separate from nopCommerce.
-
-- Historical local tests cover an adapted service; graded Part 4b tests the original UserService in the web-programming repository.
-
-- Reported results apply to the tested environments and execution dates.
-
-
-
-## Conclusion
-
-
-
-The project demonstrates practical software testing techniques, including test strategy development, regression testing, negative testing, UI automation, API testing, unit testing, and code coverage analysis.
-
-
-
-Test results and limitations are documented to support review and reproducibility.
-
-## Complete setup for independent grading
-
-### Prerequisites and SUT
-
-Install Git, Node.js, npm, Docker Desktop, Playwright Chromium/Firefox, PHP 8+, Composer, and Xdebug only for coverage. The tested SUT is **nopCommerce 4.90.8**, accessible locally at `http://localhost:8081/`, backed by PostgreSQL, with **sample data enabled**.
-
-**Important reproducibility limit:** The SQA repository does not yet include a complete runnable nopCommerce Docker Compose definition or a pinned deployment script. The lecturer must separately obtain and configure a compatible nopCommerce 4.90.8 environment (the assignment's Appendix A has a sample setup). Confirm these exact application settings before testing: Apple MacBook Pro exists at `/apple-macbook-pro`, its minimum order quantity is **2**, and it has product ID **4**. The UI suite is environment-dependent and fails when these differ. Do not claim a portable one-command setup until it is actually demonstrated.
-
-### Clone and install
+1. Deploy nopCommerce 4.90.8 with PostgreSQL 16 and sample products following [the SUT setup instructions](docs/sut-setup.md). This repository does **not** contain nopCommerce's original release source or the private local Dockerfile/Compose used during the original run; see the precise reproducibility limitation in that guide.
+2. Confirm `http://localhost:8081/` loads. The tested sample product `/apple-macbook-pro` has product ID `4`, minimum quantity `2`, price `$1,800.00`; test assertions depend on this catalog state. A clean different seed/configuration can require documenting and adjusting those assumptions.
+3. In the SQA repo root, install dependencies and browsers:
 
 ```powershell
-git clone https://github.com/alihandanibu/nopcommerce-sqa-project.git
-cd nopcommerce-sqa-project
 npm ci
 npx playwright install chromium firefox
 ```
 
-### Run E2E tests (requires SUT at localhost:8081)
+## Part 3 — UI and evidence commands
 
 ```powershell
-npx playwright test --config=playwright.config.ts --workers=1
-npx playwright test --config=playwright.config.ts --grep @smoke --workers=1
-npx playwright test --config=playwright.config.ts --grep @regression --workers=1
+npm run test:ui           # all 10 scenarios × Chromium/Firefox
+npm run test:smoke        # 5 smoke scenarios, both browsers
+npm run test:regression   # 5 regression scenarios, both browsers
 npx playwright show-report
+npm run audit:strict      # historical evidence structure only
+npm run audit:final       # manual case/image & test count verification only
+npm run audit:submission  # additional evidence link and configuration checks
 ```
 
-UI files live in `e2e/`; screenshots and traces are retained on failure; HTML report is generated locally and intentionally excluded from Git.
+The UI suite runs serially to avoid contention seen in parallel runs. `playwright.config.ts` configures two browsers, HTML report, screenshots and traces on failure. Every Playwright test runs with an isolated browser context by default. [Regression-to-automation mapping](docs/regression-suite.md#3-automation-traceability).
 
-### Run GitHub API tests (separate permitted API fallback)
+The main UI suite validates the seeded nopCommerce catalog. It is not the same thing as a fresh, empty installation. **Offline audits do not run browser or PHP tests.**
 
-Create a private test repository called `sqa-api-testing` owned by `alihandanibu`, and obtain a **fine-grained GitHub token** with suitable repository metadata and Issues read/write permissions. Do not store the token in source control. The tests create and close temporary issues and comments. Use the repository only for test data. In PowerShell:
+## Part 4a — GitHub REST API
+
+The nopCommerce instance used here does not expose a usable REST API for the required CRUD exercise. The assignment allows using GitHub REST instead. The `api/github.spec.ts` suite uses a **private, disposable repository with Issues enabled**. It includes GET 200/404, invalid authorization 401, missing title 422, create/read/update operations and **comment CRUD** including a real DELETE 204 and subsequent GET 404.
+
+Set the environment variables in the current PowerShell process (do not commit tokens, passwords or a filled `.env`):
 
 ```powershell
-$env:GITHUB_TOKEN = gh auth token
-npx playwright test --config=playwright.github-api.config.ts --workers=1
-Remove-Item Env:GITHUB_TOKEN
-npx playwright show-report github-api-report
+$env:GITHUB_OWNER = 'YOUR_GITHUB_USERNAME'
+$env:GITHUB_REPO  = 'YOUR_PRIVATE_DISPOSABLE_REPOSITORY'
+$env:GITHUB_TOKEN = gh auth token   # requires an authenticated GitHub CLI with sufficient access
+npm run test:api
+Remove-Item Env:GITHUB_TOKEN, Env:GITHUB_OWNER, Env:GITHUB_REPO -ErrorAction SilentlyContinue
 ```
 
-If the examiner is not logged into the same GitHub account, they must **adapt the hard-coded owner/repo** in `api/github.spec.ts` and use an authorized token in a private test repository. Simply copying this README is not yet a fully independent API setup. Never paste token output or commit `.env`.
+The default test target can be overridden via `GITHUB_OWNER` / `GITHUB_REPO`. The token needs issue/comment permissions. Automated tests create and close GitHub issues in the test repository; they do not test nopCommerce's API. `.env.example` documents variable names but is not automatically loaded.
 
-### Unit tests — previous web project
+## Part 4b — PHP unit tests
 
-**Original project:** https://github.com/alihandanibu/web-programming
+The graded unit tests are in the **original previous project**:
 
-**Correct source:** `backend/services/UserService.php` in that original repo. Add and run the `sqa-unit-tests/` suite there as required by Part 4b; use that repository's README for exact commands and actual measured coverage. The `unit-tests/` folder in this SQA repository contains an earlier **adapted** UserService and its previous 13-test result; it does not independently prove the original web project passes. Do not use the historical 92.86% coverage figure as a measurement of the original service.
+- [Source project](https://github.com/alihandanibu/web-programming)
+- [PHPUnit tests](https://github.com/alihandanibu/web-programming/blob/main/sqa-unit-tests/tests/UserServiceTest.php)
+- [Measured coverage and limitations](https://github.com/alihandanibu/web-programming/blob/main/sqa-unit-tests/COVERAGE.md)
 
-### Manual, defect and evidence review
+Historical result: **25 passed, 61 assertions, 82.28% line coverage (130/158) and 42.86% method coverage (3/7)** using PHPUnit 9.6.38 / PHP 8.0 / Xdebug. To rerun:
 
-- Read `docs/test-strategy.md` and `docs/regression-suite.md`.
-- Review the 15 files in `docs/manual-test-cases/` and the four extra cases in `docs/negative-test-cases/`.
-- Check step-level expected results and verify all dated pass/fail records with actual browser execution.
-- Read `bugs/exploration-log.md`; record confirmed reproducible bugs individually in `bugs/BUG-001.md` etc. with screenshots or sanitized logs.
+```powershell
+git clone https://github.com/alihandanibu/web-programming.git
+cd web-programming/sqa-unit-tests
+composer install
+php vendor/phpunit/phpunit/phpunit tests/UserServiceTest.php
+```
 
-### How to contribute
+Line coverage indicates executed lines, not that all behaviors, branches or requirements are correct. Keep production credentials out of tests.
 
-1. Create a feature branch rather than pushing to main during review.
-2. Give every new test a unique ID, a precondition, a repeatable setup and a meaningful assertion.
-3. Run relevant tests in both browsers and verify they do not depend on other tests.
-4. Keep secrets and generated reports out of Git; attach reproducible evidence for confirmed defects.
-5. Open a pull request describing what was changed and what was actually run.
+## Part 2 and Part 5 — evidence / limits
 
-### Submission checks
+- [Manual test cases](docs/manual-test-cases/TC-MAN-01.md) link their 2026-11-10 re-execution CSV records and PNGs. Historical earlier PASS claims are kept separate because their original dates were not recorded.
+- **TC-MAN-07:** the original 2026-11-10 screenshot shows the alert with a Search page in the background. A separate [2026-11-28 manual follow-up](docs/manual-retest/TC-MAN-07-FOLLOW-UP-20261128.md) now includes screenshots of the alert over the homepage and of the homepage after dismissal. Original evidence was retained unchanged.
+- [Explore phase 1](bugs/exploration-20261103-192630.md): 18 PASS + 2 OBSERVED (10 cases × 2 browsers). [Phase 2 final](bugs/exploration-phase2-20261105-162926.md): 18 PASS + 2 OBSERVED. The old sorting alerts were investigated and did not establish product bugs.
+- [BH-06 through BH-10](bugs/targeted-exploration-log.csv): five manual PASS results from 2026-11-19 with linked PNGs. [BH plan](bugs/targeted-exploration-plan.md) includes additional **unexecuted** scenarios. [Defect summary](docs/defect-reports/defect-summary.md) explains why no confirmed BUG-XX files were fabricated.
 
-- [x] Repository is public and readable via link; collaborator invitations are not verified.
-- [ ] Date and evidence for manual test executions are verified and documented.
-- [ ] Exploration log is completed; only genuine defects are filed in `/bugs/`.
-- [x] Original `web-programming` repository has its own passing unit suite, coverage output and link.
-- [x] Restructured `e2e/` tests passed in both browsers (20/20).
-- [ ] Another person can reproduce the local SUT environment and both API credentials/test repository setup.
-- [ ] The repository URL is submitted via LMS and the submission receipt is visible.
+## Contributing and verification
 
-Docker setup documentation: [SUT Setup](docs/sut-setup.md)
+This is individual coursework. Changes should have a documented test rationale; keep test cases and expected outcomes in sync with implementation. Before submitting, run UI and API/unit tests in their respective environments, check evidence links, and review screenshot privacy. For a real failure, reproduce it, record expected versus actual results, severity/priority and evidence using [`bugs/BUG-TEMPLATE.md`](bugs/BUG-TEMPLATE.md). Do not classify flaky automation as a product defect without reproducing it.
+
+[Submission checklist](docs/SUBMISSION-CHECKLIST.md) lists the final checks and remaining limitations. Submit the **GitHub repository link** via e-learning by **2027-01-12 23:59** and grant repository access to `asinanovic` and `samirazeba` when needed. A 10-minute oral defense may be requested; the assignment does not require a separate video.
+
+## Docker installation and verification - 2026-11-28
+
+- [Isolated Docker setup](deployment/README.md)
+- [Installation and verification record](docs/DOCKER-REVIEW-2026-11-28.md)
+- [Latest local audit](docs/LOCAL-AUDIT-2026-11-28.md)
+
+## Submission verification
+
+- [Grader evidence index](docs/GRADER-EVIDENCE-INDEX.md)
+- [Latest local results, evidence limitations and outstanding checks](docs/FINAL-SUBMISSION-REVIEW-2026-11-28.md)
+- [Screenshot redaction and privacy notes](docs/EVIDENCE-PRIVACY-2026-11-28.md)
+- [Focused TC-MAN-07 recheck instructions](docs/TC-MAN-07-FOLLOW-UP.md)
+
+## Final supplemental evidence — 2026-11-28
+
+- [TC-MAN-07 two-screenshot manual follow-up](docs/manual-retest/TC-MAN-07-FOLLOW-UP-20261128.md)
+- [Isolated PostgreSQL new-volume `citext` initialization verification](docs/POSTGRES-FRESH-INIT-VERIFICATION.md)
+
+These are tester-supplied records. The database check validates the init SQL in isolation, **not** full nopCommerce app rebuild reproducibility; GitHub publication and e-learning submission must be confirmed separately.
